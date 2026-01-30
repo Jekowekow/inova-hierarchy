@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iNova Creative Template Hierarchy</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState } = React;
+
+        const TemplateHierarchy = () => {
+            const [expandedPlatform, setExpandedPlatform] = useState('Meta');
+            
+            const platformData = {
+                Meta: {
+                    color: '#2196F3',
+                    formats: {
+                        Video: { sizes: ['4:5', '9:16', '1:1'], lengths: ['15s', '10s', '8s'], centering: null, vars: 9 },
+                        Animated: { sizes: ['4:5', '9:16', '1:1'], lengths: ['15s', '10s', '8s'], centering: null, vars: 9 },
+                        Static: { sizes: ['4:5', '1:1'], lengths: null, centering: ['Product', 'Model'], vars: 4 },
+                    },
+                    total: 22
+                },
+                YouTube: {
+                    color: '#FF0000',
+                    formats: {
+                        Video: { sizes: ['16:9'], lengths: ['15s', '10s', '8s'], centering: null, vars: 3 },
+                        Animated: { sizes: ['16:9'], lengths: ['15s', '10s', '8s'], centering: null, vars: 3 },
+                    },
+                    total: 6
+                },
+                TikTok: {
+                    color: '#000000',
+                    formats: {
+                        Video: { sizes: ['9:16'], lengths: ['15s', '10s', '8s'], centering: null, vars: 3 },
+                        Animated: { sizes: ['9:16'], lengths: ['15s', '10s', '8s'], centering: null, vars: 3 },
+                    },
+                    total: 6
+                },
+                Display: {
+                    color: '#9C27B0',
+                    formats: {
+                        Animated: { sizes: ['300x250', '320x100', '320x50'], lengths: ['15s', '10s', '8s'], centering: null, vars: 9 },
+                        Static: { sizes: ['300x250', '320x100', '320x50'], lengths: null, centering: ['Product', 'Model'], vars: 6 },
+                    },
+                    total: 15
+                }
+            };
+
+            const totalPerObjective = 49;
+
+            return (
+                <div className="p-6 max-w-6xl mx-auto bg-gray-50 min-h-screen">
+                    <h1 className="text-3xl font-bold text-gray-800 mb-2">iNova Creative Template Hierarchy</h1>
+                    <p className="text-gray-600 mb-6">Interactive view of the combinatorial structure</p>
+                    
+                    {/* Top Level */}
+                    <div className="flex flex-wrap items-center gap-4 mb-8">
+                        <div className="bg-green-500 text-white px-4 py-3 rounded-lg shadow">
+                            <div className="text-xs opacity-80">BRAND</div>
+                            <div className="font-bold">Difflam</div>
+                            <div className="text-xs opacity-80">1 of 6</div>
+                        </div>
+                        <div className="text-2xl text-gray-400">→</div>
+                        <div className="bg-orange-500 text-white px-4 py-3 rounded-lg shadow">
+                            <div className="text-xs opacity-80">MARKET</div>
+                            <div className="font-bold">PH</div>
+                            <div className="text-xs opacity-80">1 of 7</div>
+                        </div>
+                        <div className="text-2xl text-gray-400">→</div>
+                        <div className="bg-purple-500 text-white px-4 py-3 rounded-lg shadow">
+                            <div className="text-xs opacity-80">OBJECTIVE</div>
+                            <div className="font-bold">Awareness</div>
+                            <div className="text-xs opacity-80">1 of 2</div>
+                        </div>
+                        <div className="text-2xl text-gray-400">→</div>
+                        <div className="bg-red-500 text-white px-4 py-3 rounded-lg shadow">
+                            <div className="text-xs opacity-80">VARIATIONS</div>
+                            <div className="font-bold text-xl">49</div>
+                            <div className="text-xs opacity-80">per combo</div>
+                        </div>
+                    </div>
+
+                    {/* Platform Tabs */}
+                    <div className="flex flex-wrap gap-2 mb-4">
+                        {Object.entries(platformData).map(([platform, data]) => (
+                            <button
+                                key={platform}
+                                onClick={() => setExpandedPlatform(platform)}
+                                className={`px-4 py-2 rounded-t-lg font-medium transition-all ${
+                                    expandedPlatform === platform 
+                                        ? 'text-white shadow-lg' 
+                                        : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
+                                }`}
+                                style={{ backgroundColor: expandedPlatform === platform ? data.color : undefined }}
+                            >
+                                {platform} ({data.total})
+                            </button>
+                        ))}
+                    </div>
+
+                    {/* Platform Details */}
+                    <div className="bg-white rounded-lg shadow-lg p-6 mb-8" style={{ borderTop: `4px solid ${platformData[expandedPlatform].color}` }}>
+                        <h2 className="text-xl font-bold mb-4">{expandedPlatform} Breakdown</h2>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            {Object.entries(platformData[expandedPlatform].formats).map(([format, specs]) => (
+                                <div key={format} className="border rounded-lg p-4 bg-gray-50">
+                                    <div className="flex items-center gap-2 mb-3">
+                                        <span className="text-xl">{format === 'Video' ? '🎬' : format === 'Animated' ? '✨' : '🖼️'}</span>
+                                        <span className="font-bold">{format}</span>
+                                        <span className="ml-auto bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">{specs.vars} vars</span>
+                                    </div>
+                                    
+                                    <div className="space-y-2 text-sm">
+                                        <div>
+                                            <span className="text-gray-500">📐 Sizes:</span>
+                                            <div className="flex flex-wrap gap-1 mt-1">
+                                                {specs.sizes.map(size => (
+                                                    <span key={size} className="bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded text-xs">{size}</span>
+                                                ))}
+                                            </div>
+                                        </div>
+                                        
+                                        {specs.lengths && (
+                                            <div>
+                                                <span className="text-gray-500">⏱️ Lengths:</span>
+                                                <div className="flex flex-wrap gap-1 mt-1">
+                                                    {specs.lengths.map(len => (
+                                                        <span key={len} className="bg-red-100 text-red-800 px-2 py-0.5 rounded text-xs">{len}</span>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        )}
+                                        
+                                        {specs.centering && (
+                                            <div>
+                                                <span className="text-gray-500">🎭 Centering:</span>
+                                                <div className="flex flex-wrap gap-1 mt-1">
+                                                    {specs.centering.map(c => (
+                                                        <span key={c} className="bg-pink-100 text-pink-800 px-2 py-0.5 rounded text-xs">{c}</span>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+                                    
+                                    <div className="mt-3 pt-3 border-t text-xs text-gray-500">
+                                        {specs.sizes.length} × {specs.lengths ? specs.lengths.length : specs.centering.length} = {specs.vars}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Summary Table */}
+                    <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
+                        <h2 className="text-xl font-bold mb-4">📊 Summary</h2>
+                        
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-sm">
+                                <thead>
+                                    <tr className="border-b">
+                                        <th className="text-left py-2">Platform</th>
+                                        <th className="text-center py-2">Video</th>
+                                        <th className="text-center py-2">Animated</th>
+                                        <th className="text-center py-2">Static</th>
+                                        <th className="text-center py-2 font-bold">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {Object.entries(platformData).map(([platform, data]) => (
+                                        <tr key={platform} className="border-b">
+                                            <td className="py-2 font-medium">{platform}</td>
+                                            <td className="text-center py-2">{data.formats.Video?.vars || '-'}</td>
+                                            <td className="text-center py-2">{data.formats.Animated?.vars || '-'}</td>
+                                            <td className="text-center py-2">{data.formats.Static?.vars || '-'}</td>
+                                            <td className="text-center py-2 font-bold">{data.total}</td>
+                                        </tr>
+                                    ))}
+                                    <tr className="bg-gray-100 font-bold">
+                                        <td className="py-2">TOTAL</td>
+                                        <td className="text-center py-2">15</td>
+                                        <td className="text-center py-2">24</td>
+                                        <td className="text-center py-2">10</td>
+                                        <td className="text-center py-2">49</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    {/* Scaling Section */}
+                    <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg shadow-lg p-6 mb-8">
+                        <h2 className="text-xl font-bold mb-4">🚀 Scaling Up</h2>
+                        
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                            <div className="bg-white/20 rounded-lg p-3">
+                                <div className="text-3xl font-bold">49</div>
+                                <div className="text-xs opacity-80">per Brand × Market × Objective</div>
+                            </div>
+                            <div className="bg-white/20 rounded-lg p-3">
+                                <div className="text-3xl font-bold">98</div>
+                                <div className="text-xs opacity-80">per Brand × Market<br/>(× 2 objectives)</div>
+                            </div>
+                            <div className="bg-white/20 rounded-lg p-3">
+                                <div className="text-3xl font-bold">686</div>
+                                <div className="text-xs opacity-80">per Brand<br/>(× 7 markets × 2 obj)</div>
+                            </div>
+                            <div className="bg-white/20 rounded-lg p-3">
+                                <div className="text-3xl font-bold">4,116</div>
+                                <div className="text-xs opacity-80">MAX THEORETICAL<br/>(6 brands × 7 × 2 × 49)</div>
+                            </div>
+                        </div>
+                        
+                        <p className="mt-4 text-sm opacity-80 text-center">
+                            ⚠️ Actual count depends on which platforms are activated per Brand × Market combination
+                        </p>
+                    </div>
+
+                    {/* Mermaid Diagram Section */}
+                    <div className="bg-white rounded-lg shadow-lg p-6">
+                        <h2 className="text-xl font-bold mb-4">📈 Full Hierarchy Diagram</h2>
+                        <div className="mermaid">
+{`flowchart TD
+    BRAND["🏢 BRAND<br/>Difflam<br/><i>1 of 6</i>"]
+    MARKET["🌏 MARKET<br/>PH<br/><i>1 of 7</i>"]
+    OBJ["🎯 OBJECTIVE<br/>Awareness<br/><i>1 of 2</i>"]
+    
+    BRAND --> MARKET --> OBJ
+    
+    OBJ --> META["Meta<br/>FB/IG<br/><i>22 vars</i>"]
+    OBJ --> YT["YouTube<br/><i>6 vars</i>"]
+    OBJ --> TT["TikTok<br/><i>6 vars</i>"]
+    OBJ --> DISP["Display<br/>Programmatic<br/><i>15 vars</i>"]
+    
+    META --> M_VID["🎬 Video<br/><i>9 vars</i>"]
+    META --> M_ANIM["✨ Animated<br/><i>9 vars</i>"]
+    META --> M_STAT["🖼️ Static<br/><i>4 vars</i>"]
+    
+    M_VID --> M_VA_SIZES["📐 4:5 | 9:16 | 1:1<br/><i>3 sizes</i>"]
+    M_ANIM --> M_VA_SIZES
+    M_VA_SIZES --> M_LENGTHS["⏱️ 15s | 10s | 8s<br/><i>3 lengths</i>"]
+    
+    M_STAT --> M_S_SIZES["📐 4:5 | 1:1<br/><i>2 sizes</i>"]
+    M_S_SIZES --> M_CENTER["🎭 Product | Model<br/><i>2 centering</i>"]
+    
+    YT --> YT_VID["🎬 Video<br/><i>3 vars</i>"]
+    YT --> YT_ANIM["✨ Animated<br/><i>3 vars</i>"]
+    
+    YT_VID --> YT_SIZE["📐 16:9<br/><i>1 size</i>"]
+    YT_ANIM --> YT_SIZE
+    YT_SIZE --> YT_LEN["⏱️ 15s | 10s | 8s<br/><i>3 lengths</i>"]
+    
+    TT --> TT_VID["🎬 Video<br/><i>3 vars</i>"]
+    TT --> TT_ANIM["✨ Animated<br/><i>3 vars</i>"]
+    
+    TT_VID --> TT_SIZE["📐 9:16<br/><i>1 size</i>"]
+    TT_ANIM --> TT_SIZE
+    TT_SIZE --> TT_LEN["⏱️ 15s | 10s | 8s<br/><i>3 lengths</i>"]
+    
+    DISP --> D_ANIM["✨ Animated<br/><i>9 vars</i>"]
+    DISP --> D_STAT["🖼️ Static<br/><i>6 vars</i>"]
+    
+    D_ANIM --> D_SIZES["📐 300x250 | 320x100 | 320x50<br/><i>3 sizes</i>"]
+    D_SIZES --> D_LEN["⏱️ 15s | 10s | 8s<br/><i>3 lengths</i>"]
+    
+    D_STAT --> D_S_SIZES["📐 300x250 | 320x100 | 320x50<br/><i>3 sizes</i>"]
+    D_S_SIZES --> D_CENTER["🎭 Product | Model<br/><i>2 centering</i>"]
+    
+    SUMMARY["📊 TOTAL: 49 variations<br/>per Brand × Market × Objective"]
+    
+    M_LENGTHS -.-> SUMMARY
+    M_CENTER -.-> SUMMARY
+    YT_LEN -.-> SUMMARY
+    TT_LEN -.-> SUMMARY
+    D_LEN -.-> SUMMARY
+    D_CENTER -.-> SUMMARY`}
+                        </div>
+                    </div>
+                    
+                    <footer className="mt-8 text-center text-gray-500 text-sm">
+                        Generated by Claude • iNova BP26 Proposal Analysis
+                    </footer>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<TemplateHierarchy />, document.getElementById('root'));
+        
+        // Initialize Mermaid after React renders
+        setTimeout(() => {
+            mermaid.initialize({ startOnLoad: true, theme: 'default' });
+            mermaid.contentLoaded();
+        }, 100);
+    </script>
+</body>
+</html>
